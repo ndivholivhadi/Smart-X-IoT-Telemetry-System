@@ -1,3 +1,4 @@
+
 name: SmartX Build and Test
 
 on:
@@ -10,7 +11,6 @@ on:
 
 jobs:
   build-and-test:
-
     runs-on: ubuntu-latest
 
     steps:
@@ -23,10 +23,10 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore SmartX/SmartX.slnx
+        run: dotnet restore SmartX.slnx
 
       - name: Build solution
-        run: dotnet build SmartX/SmartX.slnx --no-restore --configuration Release
+        run: dotnet build SmartX.slnx --no-restore --configuration Release
 
       - name: Run unit tests
-        run: dotnet test SmartX/SmartX.slnx --no-build --configuration Release
+        run: dotnet test SmartX.slnx --no-build --configuration Release
